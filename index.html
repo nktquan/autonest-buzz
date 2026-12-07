@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoNest Data — Headless-Free US Marketplace Scraping APIs</title>
+  <meta name="description" content="Production US data APIs for Copart & IAAI vehicle auctions, Crexi commercial real estate, CarGurus unmasked VINs, and OfferUp local deals. Pure curl_cffi speed, transparent Pay-Per-Event pricing, and AI Agent skills.">
+  <link rel="canonical" href="https://autonest.buzz/">
+  <meta name="theme-color" content="#0F172A">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://autonest.buzz/">
+  <meta property="og:title" content="AutoNest Data — Headless-Free US Marketplace Scraping APIs">
+  <meta property="og:description" content="Live JSON feeds for Copart, IAAI, Crexi CRE, CarGurus VINs, and OfferUp. Sub-2s responses, built-in US residential proxy failover, and ready-to-use AI Agent skills.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AutoNest Data APIs",
+    "url": "https://autonest.buzz/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud API",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "USD",
+      "lowPrice": "1.00",
+      "highPrice": "4.00",
+      "offerCount": "4"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="AutoNest Data home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="5" height="5" fill="currentColor"/>
+            <rect x="9" y="2" width="5" height="5" fill="#60A5FA"/>
+            <rect x="2" y="9" width="5" height="5" fill="#34D399"/>
+            <rect x="9" y="9" width="5" height="5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>AutoNest Data</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#apis">Endpoints</a>
+        <a href="#agents">AI Agents</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn btn-primary" href="https://apify.com/nktquan" target="_blank" rel="noopener">
+        Open Apify Store
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Live US marketplace data without headless browsers</h1>
+          <p class="hero-lead">
+            Four production JSON APIs covering Copart &amp; IAAI auctions, Crexi commercial real estate, CarGurus used car VINs, and OfferUp local deals. Built on direct HTTP/GraphQL extraction with built-in US residential proxy failover and pay-per-event billing.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#apis">Explore 4 live APIs</a>
+            <a class="btn btn-secondary" href="https://www.agensi.io/creators/nktquan" target="_blank" rel="noopener">Browse AI Agent Skills</a>
+          </div>
+          <dl class="spec-strip">
+            <div class="spec-item">
+              <dt>Operational status</dt>
+              <dd><span class="status-dot" aria-hidden="true"></span>4/4 endpoints live</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Starting event rate</dt>
+              <dd>$1.00 / 1,000 results</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Typical response time</dt>
+              <dd>0.6s to 1.8s / page</dd>
+            </div>
+            <div class="spec-item">
+              <dt>First 5s compute cost</dt>
+              <dd>$0.00005 start fee</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="inspector" aria-label="Interactive API payload inspector">
+          <div class="inspector-top">
+            <div class="inspector-tabs" role="tablist" aria-label="Select data source">
+              <button class="tab-btn" role="tab" aria-selected="true" data-api="copart">Copart &amp; IAAI</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-api="crexi">Crexi CRE</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-api="cargurus">CarGurus</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-api="offerup">OfferUp</button>
+            </div>
+            <button class="copy-btn" id="copy-btn" type="button">Copy</button>
+          </div>
+          <div class="inspector-meta">
+            <span id="inspector-actor">nktquan/copart-iaai-live-auction-scraper</span>
+            <div class="view-switch" role="group" aria-label="Output format">
+              <button class="view-btn" type="button" aria-pressed="true" data-view="json">JSON</button>
+              <button class="view-btn" type="button" aria-pressed="false" data-view="curl">cURL</button>
+              <button class="view-btn" type="button" aria-pressed="false" data-view="python">Python</button>
+            </div>
+          </div>
+          <pre class="inspector-code"><code id="inspector-code"></code></pre>
+          <div class="inspector-foot">
+            <span>Latency: <strong id="inspector-latency">~1.2s avg</strong></span>
+            <span>Rate: <strong id="inspector-price">$1.50 / 1,000 search</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apis">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Four production US data APIs</h2>
+          <p>Each Actor runs on Apify Cloud with daily automated health checks, clean JSON schemas, and standalone Python and n8n workflow repositories.</p>
+        </div>
+
+        <div class="api-list">
+          <article class="api-row">
+            <img class="api-icon" src="assets/copart.jpg" alt="Copart and IAAI Live Auction Scraper icon" width="64" height="64" loading="lazy">
+            <div class="api-main">
+              <h3>Copart &amp; IAAI Live Auction Scraper</h3>
+              <p>Query both major US salvage and clean-title vehicle auctions in one normalized schema. Supports search, 17-character VIN lookup, Buy-It-Now filtering, ACV spreads, and full HD lot galleries.</p>
+              <ul class="field-list" aria-label="Key fields">
+                <li>vin</li>
+                <li>current_bid_usd</li>
+                <li>buy_it_now_usd</li>
+                <li>acv_usd</li>
+                <li>run_and_drive</li>
+                <li>primary_damage</li>
+                <li>hd_images</li>
+              </ul>
+            </div>
+            <div class="api-side">
+              <div class="price-block">
+                <span>Search / VIN</span>
+                <strong>$1.50 / 1k</strong>
+              </div>
+              <div class="price-block">
+                <span>Full Lot Detail</span>
+                <strong>$4.00 / 1k</strong>
+              </div>
+              <div class="api-links">
+                <a class="btn btn-primary" href="https://apify.com/nktquan/copart-iaai-live-auction-scraper" target="_blank" rel="noopener">Run on Apify</a>
+                <a class="btn btn-ghost" href="https://github.com/nktquan/copart-iaai-auction-api-examples" target="_blank" rel="noopener">GitHub</a>
+                <a class="btn btn-ghost" href="https://www.agensi.io/skills/copart-iaai-auction-deal-finder" target="_blank" rel="noopener">Agent Skill</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="api-row">
+            <img class="api-icon" src="assets/crexi.jpg" alt="Crexi Commercial Real Estate Scraper icon" width="64" height="64" loading="lazy">
+            <div class="api-main">
+              <h3>Crexi Commercial Real Estate Scraper</h3>
+              <p>Extract live US Retail, Multifamily, Industrial, and Office properties with Cap Rate, NOI, SqFt, price per acre, Opportunity Zone flags, listing broker contacts, and profile URLs.</p>
+              <ul class="field-list" aria-label="Key fields">
+                <li>asking_price_usd</li>
+                <li>cap_rate_pct</li>
+                <li>noi_usd</li>
+                <li>price_per_acre_usd</li>
+                <li>opportunity_zone</li>
+                <li>broker.profile_url</li>
+              </ul>
+            </div>
+            <div class="api-side">
+              <div class="price-block">
+                <span>Property Search</span>
+                <strong>$1.40 / 1k</strong>
+              </div>
+              <div class="price-block">
+                <span>Detail + Brokers</span>
+                <strong>$4.00 / 1k</strong>
+              </div>
+              <div class="api-links">
+                <a class="btn btn-primary" href="https://apify.com/nktquan/crexi-commercial-real-estate-scraper" target="_blank" rel="noopener">Run on Apify</a>
+                <a class="btn btn-ghost" href="https://github.com/nktquan/crexi-commercial-real-estate-api-examples" target="_blank" rel="noopener">GitHub</a>
+                <a class="btn btn-ghost" href="https://www.agensi.io/skills/crexi-commercial-real-estate-deal-scout" target="_blank" rel="noopener">Agent Skill</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="api-row">
+            <img class="api-icon" src="assets/cargurus.jpg" alt="CarGurus Used Car and Deal Rating Scraper icon" width="64" height="64" loading="lazy">
+            <div class="api-main">
+              <h3>CarGurus Used Car &amp; Deal Rating Scraper</h3>
+              <p>Pull US used car inventory by ZIP radius, make/model entity, or CarGurus search URL. Returns unmasked 17-character VINs, Deal Ratings, Instant Market Value, dealer phones, accident/owner history, and price drops.</p>
+              <ul class="field-list" aria-label="Key fields">
+                <li>unmasked_vin</li>
+                <li>deal_rating</li>
+                <li>expected_price_usd</li>
+                <li>dealer_phone</li>
+                <li>accident_count</li>
+                <li>owner_count</li>
+                <li>price_history</li>
+              </ul>
+            </div>
+            <div class="api-side">
+              <div class="price-block">
+                <span>Vehicle Search</span>
+                <strong>$1.20 / 1k</strong>
+              </div>
+              <div class="price-block">
+                <span>History + Photos</span>
+                <strong>$3.50 / 1k</strong>
+              </div>
+              <div class="api-links">
+                <a class="btn btn-primary" href="https://apify.com/nktquan/cargurus-used-car-scraper" target="_blank" rel="noopener">Run on Apify</a>
+                <a class="btn btn-ghost" href="https://github.com/nktquan/cargurus-used-car-api-examples" target="_blank" rel="noopener">GitHub</a>
+                <a class="btn btn-ghost" href="https://www.agensi.io/skills/cargurus-used-car-vin-deal-analyzer" target="_blank" rel="noopener">Agent Skill</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="api-row">
+            <img class="api-icon" src="assets/offerup.jpg" alt="OfferUp Local Marketplace and Deals Scraper icon" width="64" height="64" loading="lazy">
+            <div class="api-main">
+              <h3>OfferUp Local Marketplace &amp; Deals Scraper</h3>
+              <p>Direct OfferUp GraphQL extraction with cursor pagination across any US ZIP code or GPS radius. Enrich results with full item descriptions, original price drops, seller star ratings, items sold, and 1080p HD photos.</p>
+              <ul class="field-list" aria-label="Key fields">
+                <li>listing_id</li>
+                <li>price_drop_usd</li>
+                <li>seller_rating_avg</li>
+                <li>seller_items_sold</li>
+                <li>zipcode</li>
+                <li>1080p_photos</li>
+              </ul>
+            </div>
+            <div class="api-side">
+              <div class="price-block">
+                <span>Listing Search</span>
+                <strong>$1.00 / 1k</strong>
+              </div>
+              <div class="price-block">
+                <span>Seller + Detail</span>
+                <strong>$2.50 / 1k</strong>
+              </div>
+              <div class="api-links">
+                <a class="btn btn-primary" href="https://apify.com/nktquan/offerup-marketplace-scraper" target="_blank" rel="noopener">Run on Apify</a>
+                <a class="btn btn-ghost" href="https://github.com/nktquan/offerup-marketplace-api-examples" target="_blank" rel="noopener">GitHub</a>
+                <a class="btn btn-ghost" href="https://www.agensi.io/skills/offerup-local-marketplace-deal-sniper" target="_blank" rel="noopener">Agent Skill</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="agents">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ready-to-run AI Agent skills on Agensi</h2>
+          <p>Install directly into Claude Code, Cursor, Codex, or ChatGPT with built-in deal-scoring rubrics, CSV exporters, and report templates.</p>
+        </div>
+
+        <div class="agent-grid">
+          <table class="skill-table">
+            <thead>
+              <tr>
+                <th>Agent Skill</th>
+                <th>Target Market</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a class="skill-link" href="https://www.agensi.io/skills/copart-iaai-auction-deal-finder" target="_blank" rel="noopener">Copart &amp; IAAI Auction Deal Finder</a></td>
+                <td>US Salvage &amp; Clean-Title Auctions</td>
+                <td class="num">Free</td>
+              </tr>
+              <tr>
+                <td><a class="skill-link" href="https://www.agensi.io/skills/crexi-commercial-real-estate-deal-scout" target="_blank" rel="noopener">Crexi Commercial Real Estate Deal Scout</a></td>
+                <td>US Commercial Properties &amp; Brokers</td>
+                <td class="num">$9.00</td>
+              </tr>
+              <tr>
+                <td><a class="skill-link" href="https://www.agensi.io/skills/cargurus-used-car-vin-deal-analyzer" target="_blank" rel="noopener">CarGurus Used Car &amp; VIN Deal Analyzer</a></td>
+                <td>US Dealerships &amp; Used Cars</td>
+                <td class="num">$5.00</td>
+              </tr>
+              <tr>
+                <td><a class="skill-link" href="https://www.agensi.io/skills/offerup-local-marketplace-deal-sniper" target="_blank" rel="noopener">OfferUp Local Marketplace Deal Sniper</a></td>
+                <td>US Local Pickup &amp; Flipping Deals</td>
+                <td class="num">Free</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <aside class="bundle-panel">
+            <h3>US Commercial Real Estate &amp; Used Car Deal Bundle</h3>
+            <p>Get both paid investor-grade skills (Crexi CRE Deal Scout and CarGurus VIN Deal Analyzer) together in one discounted package.</p>
+            <div class="bundle-price">
+              <span class="now">$10.00</span>
+              <span class="was">$14.00</span>
+              <span class="save">Save 29%</span>
+            </div>
+            <a class="btn btn-primary" href="https://www.agensi.io/creators/nktquan" target="_blank" rel="noopener">View bundle on Agensi</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Transparent pay-per-event pricing</h2>
+          <p>No monthly platform subscriptions required to start. Every Actor includes the $0.00005 start event that waives the first 5 seconds of Apify compute costs.</p>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>API Endpoint</th>
+                <th>Search Rate</th>
+                <th>Detail / Enrich Rate</th>
+                <th>Actor Start</th>
+                <th>Daily Health Check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Copart &amp; IAAI Scraper</strong></td>
+                <td class="mono">$1.50 / 1,000</td>
+                <td class="mono">$4.00 / 1,000</td>
+                <td class="mono">$0.00005</td>
+                <td><span class="live-pill">12:00 UTC</span></td>
+              </tr>
+              <tr>
+                <td><strong>Crexi CRE Scraper</strong></td>
+                <td class="mono">$1.40 / 1,000</td>
+                <td class="mono">$4.00 / 1,000</td>
+                <td class="mono">$0.00005</td>
+                <td><span class="live-pill">13:00 UTC</span></td>
+              </tr>
+              <tr>
+                <td><strong>CarGurus VIN Scraper</strong></td>
+                <td class="mono">$1.20 / 1,000</td>
+                <td class="mono">$3.50 / 1,000</td>
+                <td class="mono">$0.00005</td>
+                <td><span class="live-pill">14:00 UTC</span></td>
+              </tr>
+              <tr>
+                <td><strong>OfferUp GraphQL Scraper</strong></td>
+                <td class="mono">$1.00 / 1,000</td>
+                <td class="mono">$2.50 / 1,000</td>
+                <td class="mono">$0.00005</td>
+                <td><span class="live-pill">15:00 UTC</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Common questions</h2>
+          <p>Practical answers on proxies, spending caps, and n8n or Python integration.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do I need to bring my own US residential proxies?</summary>
+            <p>No. All four Actors run out-of-the-box on a pre-configured US residential proxy pool with automatic failover. You can still supply your own proxy configuration in the Actor input if you prefer.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I cap spending on automated scheduled runs?</summary>
+            <p>Each Actor charges item-by-item via Apify Pay-Per-Event and checks Apify's event charge limit after every single record. Set a maximum dollar spend per run in Apify Console or via API and the Actor stops cleanly when reached.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I plug these endpoints into n8n, Make, or Google Sheets?</summary>
+            <p>Yes. Every GitHub example repository includes a ready-to-import n8n workflow JSON using a single HTTP Request node pointing to Apify's synchronous dataset endpoint, plus standalone Python CSV/JSON export scripts.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="close-band">
+      <div class="wrap close-inner">
+        <div>
+          <h2>Need a custom US data feed or high-volume pipeline?</h2>
+          <p>We build fast, headless-free extractors for automotive, real estate, e-commerce, and local marketplace targets with clean JSON delivery.</p>
+        </div>
+        <div class="close-actions">
+          <a class="btn btn-primary" href="mailto:nktquan@gmail.com?subject=Custom%20US%20Data%20API%20Inquiry">Request custom scraper</a>
+          <a class="btn btn-secondary" href="https://github.com/nktquan" target="_blank" rel="noopener">View GitHub repositories</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>AutoNest Data &copy; 2026 &mdash; autonest.buzz</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://apify.com/nktquan" target="_blank" rel="noopener">Apify Store</a>
+        <a href="https://www.agensi.io/creators/nktquan" target="_blank" rel="noopener">Agensi Creator Profile</a>
+        <a href="https://github.com/nktquan" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:nktquan@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
