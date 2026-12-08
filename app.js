@@ -241,6 +241,49 @@ run = client.actor("nktquan/craigslist-multi-category-scraper").call(run_input={
     "maxItems": 15,
 })
 items = list(client.dataset(run["defaultDatasetId"]).iterate_items())`
+  },
+  clutch: {
+    actor: "nktquan/clutch-b2b-agency-lead-scraper",
+    latency: "1.54s",
+    bytes: "512 B",
+    price: "$1.40 / 1,000 search",
+    searchRate: 1.4,
+    detailRate: 3.5,
+    json: {
+      provider_id: "623990",
+      name: "Goji Labs",
+      rating: 5.0,
+      review_count: 93,
+      verified: true,
+      website: "https://gojilabs.com",
+      phone: "2137877640",
+      founded_year: 2014,
+      hourly_rate: "$150 - $199",
+      min_project_size: "$25,000+",
+      employees: "50 - 249",
+      location: "Los Angeles, CA",
+      social_links: {
+        linkedin: "https://www.linkedin.com/company/goji-labs-llc/",
+        twitter: "https://twitter.com/gojilabs"
+      },
+      profile_url: "https://clutch.co/profile/goji-labs"
+    },
+    curl: `curl -X POST \\
+  "https://api.apify.com/v2/acts/nktquan~clutch-b2b-agency-lead-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"mode":"search_and_detail","categoryPath":"developers","country":"us","minProjectSize":"25000","minRating":4.7,"maxItems":15}'`,
+    python: `from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("nktquan/clutch-b2b-agency-lead-scraper").call(run_input={
+    "mode": "search_and_detail",
+    "categoryPath": "developers",
+    "country": "us",
+    "minProjectSize": "25000",
+    "minRating": 4.7,
+    "maxItems": 15,
+})
+items = list(client.dataset(run["defaultDatasetId"]).iterate_items())`
   }
 };
 
