@@ -199,6 +199,48 @@ run = client.actor("nktquan/redfin-real-estate-scraper").call(run_input={
     "maxItems": 15,
 })
 items = list(client.dataset(run["defaultDatasetId"]).iterate_items())`
+  },
+  craigslist: {
+    actor: "nktquan/craigslist-multi-category-scraper",
+    latency: "1.42s",
+    bytes: "438 B",
+    price: "$1.00 / 1,000 search",
+    searchRate: 1.0,
+    detailRate: 2.5,
+    json: {
+      id: "8012750766",
+      city: "dallas",
+      category: "cto",
+      title: "2011 toyota camry LE",
+      price: 1500,
+      location: "Dallas, TX",
+      attributes: {
+        odometer: "240337",
+        title_status: "clean",
+        transmission: "automatic",
+        fuel: "gas",
+        condition: "good"
+      },
+      image_count: 6,
+      url: "https://dallas.craigslist.org/dal/cto/d/dallas-2011-toyota-camry-le/8012750766.html"
+    },
+    curl: `curl -X POST \\
+  "https://api.apify.com/v2/acts/nktquan~craigslist-multi-category-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"mode":"search_and_detail","city":"dallas","category":"cto","query":"toyota camry","maxPrice":12000,"hasPic":true,"maxItems":15}'`,
+    python: `from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("nktquan/craigslist-multi-category-scraper").call(run_input={
+    "mode": "search_and_detail",
+    "city": "dallas",
+    "category": "cto",
+    "query": "toyota camry",
+    "maxPrice": 12000,
+    "hasPic": True,
+    "maxItems": 15,
+})
+items = list(client.dataset(run["defaultDatasetId"]).iterate_items())`
   }
 };
 
