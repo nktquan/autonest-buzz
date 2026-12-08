@@ -157,6 +157,48 @@ run = client.actor("nktquan/offerup-marketplace-scraper").call(run_input={
     "maxItems": 25,
 })
 items = list(client.dataset(run["defaultDatasetId"]).iterate_items())`
+  },
+  redfin: {
+    actor: "nktquan/redfin-real-estate-scraper",
+    latency: "1.37s",
+    bytes: "486 B",
+    price: "$1.30 / 1,000 search",
+    searchRate: 1.3,
+    detailRate: 3.5,
+    json: {
+      property_id: "30809047",
+      mls_id: "2254116157416994481",
+      street_address: "4923 Homer St",
+      city: "Dallas",
+      state: "TX",
+      zip_code: "75206",
+      price_usd: 1099000,
+      redfin_estimate_usd: 1085821.3,
+      avm_spread_pct: 1.21,
+      beds: 4,
+      baths: 5.0,
+      sqft: 3452,
+      price_per_sqft_usd: 318,
+      comps_count: 6,
+      comps_median_price_usd: 1052500.0,
+      url: "https://www.redfin.com/TX/Dallas/4923-Homer-St-75206/home/30809047"
+    },
+    curl: `curl -X POST \\
+  "https://api.apify.com/v2/acts/nktquan~redfin-real-estate-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '{"mode":"search_and_detail","zipCode":"75201","radiusMiles":5,"maxPrice":750000,"minBeds":3,"maxItems":15}'`,
+    python: `from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("nktquan/redfin-real-estate-scraper").call(run_input={
+    "mode": "search_and_detail",
+    "zipCode": "75201",
+    "radiusMiles": 5,
+    "maxPrice": 750000,
+    "minBeds": 3,
+    "maxItems": 15,
+})
+items = list(client.dataset(run["defaultDatasetId"]).iterate_items())`
   }
 };
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AutoNest Data — Headless-Free US Marketplace Scraping APIs</title>
-  <meta name="description" content="Production US data APIs for Copart & IAAI vehicle auctions, Crexi commercial real estate, CarGurus unmasked VINs, and OfferUp local deals. Pure curl_cffi speed, transparent Pay-Per-Event pricing, and AI Agent skills.">
+  <meta name="description" content="Production US data APIs for Copart & IAAI vehicle auctions, Crexi commercial real estate, CarGurus unmasked VINs, OfferUp local deals, and Redfin real estate & sold comps. Pure curl_cffi speed, transparent Pay-Per-Event pricing, and AI Agent skills.">
   <link rel="canonical" href="https://autonest.buzz/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="1024x1024" href="assets/autonest-logo-1024.png">
@@ -48,7 +48,7 @@
       "priceCurrency": "USD",
       "lowPrice": "1.00",
       "highPrice": "4.00",
-      "offerCount": "4"
+      "offerCount": "5"
     }
   }
   </script>
@@ -110,16 +110,16 @@
         <div class="hero-copy">
           <h1>Live US marketplace data without headless browsers</h1>
           <p class="hero-lead">
-            Four production JSON APIs covering Copart &amp; IAAI auctions, Crexi commercial real estate, CarGurus used car VINs, and OfferUp local deals. Built on direct HTTP/GraphQL extraction with built-in US residential proxy failover and pay-per-event billing.
+            Five production JSON APIs covering Copart &amp; IAAI auctions, Crexi commercial real estate, CarGurus used car VINs, OfferUp local deals, and Redfin residential &amp; sold comps. Built on direct HTTP/GraphQL extraction with built-in US residential proxy failover and pay-per-event billing.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#apis">Explore 4 live APIs</a>
+            <a class="btn btn-primary" href="#apis">Explore 5 live APIs</a>
             <a class="btn btn-secondary" href="https://www.agensi.io/creators/nktquan" target="_blank" rel="noopener">Browse AI Agent Skills</a>
           </div>
           <dl class="spec-strip">
             <div class="spec-item">
               <dt>Operational status</dt>
-              <dd><span class="status-dot" aria-hidden="true"></span>4/4 endpoints live</dd>
+              <dd><span class="status-dot" aria-hidden="true"></span>5/5 endpoints live</dd>
             </div>
             <div class="spec-item">
               <dt>Starting event rate</dt>
@@ -143,6 +143,7 @@
               <button class="tab-btn" role="tab" aria-selected="false" data-api="crexi">Crexi CRE</button>
               <button class="tab-btn" role="tab" aria-selected="false" data-api="cargurus">CarGurus</button>
               <button class="tab-btn" role="tab" aria-selected="false" data-api="offerup">OfferUp</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-api="redfin">Redfin</button>
             </div>
             <div class="inspector-actions">
               <button class="run-btn" id="run-btn" type="button">
@@ -344,6 +345,39 @@
               </div>
             </div>
           </article>
+
+          <article class="api-row">
+            <div class="api-icon-frame">
+              <img class="api-icon" src="assets/redfin.jpg" alt="Redfin US Real Estate and Sold Comps Scraper icon" width="64" height="64" loading="lazy">
+            </div>
+            <div class="api-main">
+              <h3>Redfin US Real Estate &amp; Sold Comps Scraper</h3>
+              <p>Direct Redfin GIS, AVM, and historical valuation JSON extraction across any US ZIP code, city, or GPS radius. Pull active residential listings, MLS IDs, Redfin Estimate spread, and 6+ nearby sold comparables in under 2 seconds.</p>
+              <ul class="field-list" aria-label="Key fields">
+                <li>mls_id</li>
+                <li>redfin_estimate_usd</li>
+                <li>avm_spread_pct</li>
+                <li>sold_comparables</li>
+                <li>comps_median_ppsf</li>
+                <li>hoa_usd</li>
+              </ul>
+            </div>
+            <div class="api-side">
+              <div class="price-block">
+                <span>Listing Search</span>
+                <strong>$1.30 / 1k</strong>
+              </div>
+              <div class="price-block">
+                <span>AVM + Sold Comps</span>
+                <strong>$3.50 / 1k</strong>
+              </div>
+              <div class="api-links">
+                <a class="btn btn-primary" href="https://apify.com/nktquan/redfin-real-estate-scraper" target="_blank" rel="noopener">Run on Apify</a>
+                <button class="btn btn-ghost" type="button" data-inspect="redfin">Inspect payload</button>
+                <a class="btn btn-ghost" href="https://github.com/nktquan/redfin-real-estate-api-examples" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -418,6 +452,7 @@
               <button class="est-pill" type="button" aria-pressed="false" data-est-api="crexi">Crexi CRE</button>
               <button class="est-pill" type="button" aria-pressed="false" data-est-api="cargurus">CarGurus</button>
               <button class="est-pill" type="button" aria-pressed="true" data-est-api="offerup">OfferUp</button>
+              <button class="est-pill" type="button" aria-pressed="false" data-est-api="redfin">Redfin</button>
             </div>
             <div class="est-slider-row">
               <div class="est-slider-head">
@@ -477,6 +512,13 @@
                 <td class="mono">$2.50 / 1,000</td>
                 <td class="mono">$0.00005</td>
                 <td><span class="live-pill">15:00 UTC</span></td>
+              </tr>
+              <tr>
+                <td><strong>Redfin Real Estate &amp; Comps</strong></td>
+                <td class="mono">$1.30 / 1,000</td>
+                <td class="mono">$3.50 / 1,000</td>
+                <td class="mono">$0.00005</td>
+                <td><span class="live-pill">16:00 UTC</span></td>
               </tr>
             </tbody>
           </table>
